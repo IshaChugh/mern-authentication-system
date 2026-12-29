@@ -4,29 +4,20 @@ const userSchema = new mongoose.Schema(
     {
         username: {
             type: String,
-            required: true,
-            unique: true,
-            trim: true,
-            minlength: 3
+            required: [true,"Username is required"],
+            unique: [true,"username must be unique"],
         },
 
         email: {
             type: String,
-            required: true,
-            unique: true,
-            lowercase: true,
-            match: [/^\S+@\S+\.\S+$/, "Please enter a valid email address"]
+            required: [true,"Email is required"],
+            unique: [true,"Email is required"],
         },
 
         password: {
             type: String,
             required: true,
-            minlength: 6,
-            select: false
         }
-    },
-    {
-        timestamps: true
     }
 );
 
