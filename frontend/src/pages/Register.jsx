@@ -48,6 +48,10 @@ export default function Register(){
                 setMessage(result.message || "Registration failed");
                 return;
             }
+            if(result.token){
+                localStorage.setItem("accessToken", result.token);
+                await handleGetMe();
+            }
             setMessage(result.message || "Registration successful!");
         }catch(error){
             setMessage("Unable to connect to the server.");
@@ -56,6 +60,18 @@ export default function Register(){
         }
         
 
+    }
+    async function handleGetMe(){
+        const token=localStorage.getItem("accessToken");
+        const requestOptions={
+            method:"GET",
+            headers:{
+                Authorization:`Bearer ${token}`
+            }
+        }
+        const response= await fetch('http://localhost:5000/api/auth/get-me',requestOptions);
+        const result=await response.json();
+        console.log(result);
     }
     return(
         <div className="register-container">
