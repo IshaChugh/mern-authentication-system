@@ -1,0 +1,123 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 20px;
+    background-color: #09090b;
+    font-family: 'Inter', Arial, sans-serif;
+    color: #fafafa;
+}
+
+/* Header */
+
+.register-header {
+    text-align: center;
+}
+
+.register-header h1 {
+    color: #fafafa;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.register-header i {
+    color: #a1a1aa;
+    font-size: 14px;
+    font-style: normal;
+}
+
+/* Registration card */
+
+.register-form-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Form layout */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+form label {
+    color: #e4e4e7;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Input fields */
+
+form input {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    background-color: #09090b;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    color: #fafafa;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+form input::placeholder {
+    color: #71717a;
+}
+
+form input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+/* Register button */
+
+.register-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    background-color: #7c3aed;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.register-button:hover {
+    background-color: #6d28d9;
+}
+
+.register-button:active {
+    transform: scale(0.98);
+}
+
+/* Responsive layout */
+
+@media (max-width: 480px) {
+    .register-form-container {
+        padding: 24px;
+    }
+
+    .register-header h1 {
+        font-size: 27px;
+    }
+}

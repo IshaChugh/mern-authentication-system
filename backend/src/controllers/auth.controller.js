@@ -11,7 +11,7 @@ export async function register(req,res){
             $or:[
                 {username},
                 {email}
-            ]
+            ] 
         }
     )
     if(isAlreadyRegistered){
