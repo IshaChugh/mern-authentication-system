@@ -15,7 +15,7 @@ export async function register(req,res){
         }
     )
     if(isAlreadyRegistered){
-        res.status(409).json({
+        return res.status(409).json({
             message:"Username or email already exists"
         })
     }
@@ -34,7 +34,7 @@ export async function register(req,res){
     res.status(201).json({
         message:"User registered successfully",
         user:{
-            username:user.baseModelName,
+            username:user.username,
             email:user.email, 
         },
         token
